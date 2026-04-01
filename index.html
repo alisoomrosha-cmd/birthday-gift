@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Everything | Kshf Jaan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-rose: #4a0e0e;
+            --soft-pink: #f8c8dc;
+            --gold: #d4af37;
+            --bg-dark: #1a0505;
+            --glow: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--soft-pink);
+            font-family: 'Cormorant+Garamond', serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography & Glow */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .gold-glow {
+            color: var(--gold);
+            text-shadow: 0 0 15px var(--glow), 0 0 30px var(--glow);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { text-shadow: 0 0 10px var(--glow); }
+            to { text-shadow: 0 0 30px var(--gold), 0 0 40px var(--gold); }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        #hero {
+            background: radial-gradient(circle, rgba(74,14,14,0.4) 0%, rgba(26,5,5,1) 100%);
+        }
+
+        .hero-name {
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin-bottom: 20px;
+        }
+
+        #timer {
+            display: flex;
+            gap: 20px;
+            font-size: 1.5rem;
+            margin: 30px 0;
+        }
+
+        .timer-segment {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            min-width: 80px;
+        }
+
+        .enter-btn {
+            margin-top: 50px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Message Section */
+        .message-card {
+            max-width: 700px;
+            padding: 50px;
+            border: 2px solid var(--gold);
+            background: rgba(74, 14, 14, 0.3);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5), inset 0 0 20px var(--glow);
+            text-align: center;
+            position: relative;
+            border-radius: 15px;
+        }
+
+        .message-card p {
+            font-size: 1.8rem;
+            font-style: italic;
+        }
+
+        /* Reasons Grid (Flip Cards) */
+        .reasons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 40px;
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            height: 200px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            text-align: center;
+        }
+
+        .flip-front {
+            background: var(--deep-rose);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .flip-back {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: rotateY(180deg);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* Promises Section */
+        .letter-container {
+            background: #fffdf5;
+            color: #333;
+            padding: 60px;
+            max-width: 600px;
+            box-shadow: 10px 10px 0px var(--gold);
+            transform: rotate(-1deg);
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+        }
+
+        .letter-container h2 { color: var(--deep-rose); margin-bottom: 20px; }
+        .letter-container li { margin-bottom: 15px; list-style: none; font-size: 1.2rem; border-bottom: 1px solid #ddd; }
+
+        /* Secret Section */
+        #secret-icon {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            cursor: pointer;
+            opacity: 0.3;
+            font-size: 1.2rem;
+            z-index: 100;
+        }
+
+        #secret-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .poem {
+            font-size: 2rem;
+            color: var(--gold);
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+
+        /* Final Section */
+        #final-wish {
+            text-align: center;
+        }
+
+        .cake-icon { font-size: 5rem; display: block; margin-bottom: 20px; }
+
+        @media (max-width: 600px) {
+            .hero-name { font-size: 3rem; }
+            #timer { gap: 10px; font-size: 1rem; }
+            .message-card { padding: 20px; }
+            .letter-container { padding: 30px; width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="secret-icon" onclick="toggleSecret()">❤️</div>
+
+    <div id="secret-panel">
+        <div class="poem">
+            My Ikloti, my honor, my very breath,
+            A love that defies even time and death.
+            In your smile, my universe finds its grace,
+            My favorite soul, in my favorite place.
+            
+            Happy Birthday, My Jaan.
+            <br>
+            <button onclick="toggleSecret()" style="margin-top:20px; background:none; border:1px dotted var(--gold); color:white; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    <section id="hero">
+        <h1 class="hero-name gold-glow">Kshf Jaan</h1>
+        <div id="timer">
+            <div class="timer-segment"><span id="days">00</span><br><small>Days</small></div>
+            <div class="timer-segment"><span id="hours">00</span><br><small>Hrs</small></div>
+            <div class="timer-segment"><span id="mins">00</span><br><small>Mins</small></div>
+            <div class="timer-segment"><span id="secs">00</span><br><small>Secs</small></div>
+        </div>
+        <a href="#message" class="enter-btn">Enter Her Heart</a>
+    </section>
+
+    <section id="message">
+        <div class="message-card">
+            <p>"You are more precious to me than even myself — like my Ikloti, my honor, my everything. I love you very, very much. Happy Birthday, Kshf Jaan."</p>
+        </div>
+    </section>
+
+    <section id="reasons">
+        <h2 class="gold-glow" style="font-size: 2.5rem; margin-bottom: 30px;">Why You are My Everything</h2>
+        <div class="reasons-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">My Ikloti</div>
+                    <div class="flip-back">You are the only one of your kind, a rare gem I’m blessed to call mine.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">My Honor</div>
+                    <div class="flip-back">Loving you is the greatest pride of my life; you make me a better man.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Your Strength</div>
+                    <div class="flip-back">The way you handle the world with such grace inspires me every single day.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Your Smile</div>
+                    <div class="flip-back">It's the only light I need to get through the darkest of my days.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Your Kindness</div>
+                    <div class="flip-back">You care for others with a heart that is too pure for this world.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Our Connection</div>
+                    <div class="flip-back">We don't need words; our souls speak a language only we understand.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Your Peace</div>
+                    <div class="flip-back">Being near you feels like coming home after a very long journey.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-front">Your Future</div>
+                    <div class="flip-back">Because I cannot imagine a single second of my future without you in it.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="promises">
+        <div class="letter-container">
+            <h2>Our Forever Promises</h2>
+            <ul>
+                <li>✨ I promise to protect your honor as my own.</li>
+                <li>✨ I promise to be your calm in every storm.</li>
+                <li>✨ I promise to choose you, every day, forever.</li>
+                <li>✨ I promise to listen, even when you are silent.</li>
+                <li>✨ I promise to love you more than I love myself.</li>
+            </ul>
+            <p style="margin-top: 20px; font-family: 'Playfair Display'; text-align: right;">— Always Yours</p>
+        </div>
+    </section>
+
+    <section id="final-wish">
+        <span class="cake-icon">🎂</span>
+        <h1 class="gold-glow" style="font-size: 4rem;">Happy Birthday<br>Kshf Jaan</h1>
+        <p style="font-size: 1.5rem; margin-top: 20px; font-style: italic;">To the woman who owns my heart—now and for all eternity.</p>
+        <canvas id="confetti-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+    </section>
+
+    <script>
+        // --- Countdown Logic ---
+        function updateTimer() {
+            const currentYear = new Date().getFullYear();
+            let bday = new Date(`April 17, ${currentYear} 00:00:00`).getTime();
+            const now = new Date().getTime();
+            
+            if (now > bday) {
+                bday = new Date(`April 17, ${currentYear + 1} 00:00:00`).getTime();
+            }
+
+            const diff = bday - now;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+            document.getElementById('mins').innerText = m.toString().padStart(2, '0');
+            document.getElementById('secs').innerText = s.toString().padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+
+        // --- Intersection Observer for Fade-in ---
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if(entry.target.id === 'final-wish') startConfetti();
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+        // --- Background Rose Petals Animation ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 10 + 5;
+                this.speed = Math.random() * 2 + 1;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = "rgba(248, 200, 220, 0.3)";
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.spin;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        for(let i=0; i<50; i++) particles.push(new Petal());
+        animate();
+
+        // --- Secret Section Toggle ---
+        function toggleSecret() {
+            const panel = document.getElementById('secret-panel');
+            panel.style.display = (panel.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // --- Simple Confetti for End ---
+        function startConfetti() {
+            const confCanvas = document.getElementById('confetti-canvas');
+            const cCtx = confCanvas.getContext('2d');
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+            let confs = [];
+
+            for(let i=0; i<100; i++) {
+                confs.push({
+                    x: Math.random() * confCanvas.width,
+                    y: Math.random() * confCanvas.height,
+                    color: `hsl(${Math.random()*360}, 70%, 70%)`,
+                    v: Math.random() * 5 + 2
+                });
+            }
+
+            function drawConf() {
+                cCtx.clearRect(0,0, confCanvas.width, confCanvas.height);
+                confs.forEach(c => {
+                    cCtx.fillStyle = c.color;
+                    cCtx.fillRect(c.x, c.y, 10, 10);
+                    c.y += c.v;
+                    if(c.y > confCanvas.height) c.y = -10;
+                });
+                requestAnimationFrame(drawConf);
+            }
+            drawConf();
+        }
+    </script>
+</body>
+</html>
